@@ -23,9 +23,9 @@ public class GameManagerX : MonoBehaviour
     private float minValueY = -3.75f; //  y value of the center of the bottom-most square
     
     // Start the game, remove title screen, reset score, and adjust spawnRate based on difficulty button clicked
-    public void StartGame()
+    public void StartGame(float spawnTime)
     {
-        spawnRate /= 5;
+        spawnRate =spawnTime/ 5;
         isGameActive = true;
         StartCoroutine(SpawnTarget());
         score = 0;
@@ -38,6 +38,7 @@ public class GameManagerX : MonoBehaviour
     {
         while (isGameActive)
         {
+            Debug.Log(spawnRate);
             yield return new WaitForSeconds(spawnRate);
             int index = Random.Range(0, targetPrefabs.Count);
 
@@ -77,7 +78,7 @@ public class GameManagerX : MonoBehaviour
     public void GameOver()
     {
         gameOverText.gameObject.SetActive(true);
-        restartButton.gameObject.SetActive(false);
+        restartButton.gameObject.SetActive(true);
         isGameActive = false;
     }
 

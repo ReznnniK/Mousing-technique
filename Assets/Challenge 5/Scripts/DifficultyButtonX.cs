@@ -8,6 +8,7 @@ public class DifficultyButtonX : MonoBehaviour
     private Button button;
     private GameManagerX gameManagerX;
     public int difficulty;
+    public float spawnRate;
 
     // Start is called before the first frame update
     void Start()
@@ -23,7 +24,7 @@ public class DifficultyButtonX : MonoBehaviour
     void SetDifficulty()
     {
         Debug.Log(button.gameObject.name + " was clicked");
-        gameManagerX.StartGame();
+        gameManagerX.StartGame(spawnRate);
     }
 
 
