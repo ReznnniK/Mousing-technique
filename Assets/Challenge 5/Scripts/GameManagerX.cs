@@ -8,29 +8,38 @@ using UnityEngine.UI;
 public class GameManagerX : MonoBehaviour
 {
     public TextMeshProUGUI scoreText;
+
     public TextMeshProUGUI gameOverText;
     public GameObject titleScreen;
-    public Button restartButton; 
+    public Button restartButton;
 
     public List<GameObject> targetPrefabs;
+    private Timer timer;
 
     private int score;
     private float spawnRate = 1.5f;
     public bool isGameActive;
 
-    private float spaceBetweenSquares = 2.5f; 
+    private float spaceBetweenSquares = 2.5f;
     private float minValueX = -3.75f; //  x value of the center of the left-most square
     private float minValueY = -3.75f; //  y value of the center of the bottom-most square
-    
+    void OnEnable()
+    {
+        timer = GetComponent<Timer>();
+        timer.OnTimerFinished += GameOver;
+    }
+
     // Start the game, remove title screen, reset score, and adjust spawnRate based on difficulty button clicked
     public void StartGame(float spawnTime)
     {
-        spawnRate =spawnTime/ 5;
+        spawnRate = spawnTime / 5;
         isGameActive = true;
         StartCoroutine(SpawnTarget());
         score = 0;
         UpdateScore(0);
         titleScreen.SetActive(false);
+        timer.StartTimer(spawnTime * 10);
+
     }
 
     // While game is active spawn a random target
@@ -46,7 +55,7 @@ public class GameManagerX : MonoBehaviour
             {
                 Instantiate(targetPrefabs[index], RandomSpawnPosition(), targetPrefabs[index].transform.rotation);
             }
-            
+
         }
     }
 
@@ -80,6 +89,7 @@ public class GameManagerX : MonoBehaviour
         gameOverText.gameObject.SetActive(true);
         restartButton.gameObject.SetActive(true);
         isGameActive = false;
+        timer.stopTimer();
     }
 
     // Restart game by reloading the scene
@@ -87,5 +97,8 @@ public class GameManagerX : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
-
+    void OnDisable()
+    {
+        timer.OnTimerFinished -= GameOver;
+    }
 }
